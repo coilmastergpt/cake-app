@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useLanguage } from "../lib/useLanguage";
 import {
   PalaceRoofline, HanbokFigure, DetailedNorigae,
   DancheongBand, Peony, PlumBlossom, Chrysanthemum, LotusFrame, BogajiBg,
@@ -520,6 +521,7 @@ function PaperInfoCard({ type }: { type: "flyer" | "sticker" }) {
 
 export default function FlyerPage() {
   const router = useRouter();
+  const { lang, toggleLang, t } = useLanguage();
   const flyerMobileRef  = useRef<HTMLDivElement>(null);
   const flyerDesktopRef = useRef<HTMLDivElement>(null);
 
@@ -619,7 +621,11 @@ img{display:block;width:100%;height:auto}
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
         </button>
-        <h1 className="text-xl font-bold">🧾 전단지 만들기</h1>
+        <h1 className="text-xl font-bold">🧾 {t("전단지 만들기", "Make a Flyer")}</h1>
+        <button onClick={toggleLang}
+          className="ml-auto bg-white/20 hover:bg-white/30 rounded-full px-3 py-1.5 text-sm font-bold transition-colors">
+          {lang === "ko" ? "🇺🇸 EN" : "🇰🇷 한국어"}
+        </button>
       </header>
 
       <div className="flex-1 grid md:grid-cols-[1fr_420px]">
@@ -629,40 +635,40 @@ img{display:block;width:100%;height:auto}
 
           {/* ① 시안 */}
           <div className="rounded-2xl p-4" style={{ background: "#F8F5FF", border: "1.5px solid #E0D8F8" }}>
-            <p className="font-bold text-purple-800 text-lg mb-3">① 디자인 시안 선택</p>
+            <p className="font-bold text-purple-800 text-lg mb-3">{t("① 디자인 시안 선택", "① Choose a Design")}</p>
             <div className="grid grid-cols-3 gap-3">
-              {TEMPLATES.map(t => {
-                const sel = tplIdx === t.id;
+              {TEMPLATES.map(tpl => {
+                const sel = tplIdx === tpl.id;
                 return (
-                  <button key={t.id}
-                    onClick={() => { setTplIdx(t.id); setShowPreview(false); }}
+                  <button key={tpl.id}
+                    onClick={() => { setTplIdx(tpl.id); setShowPreview(false); }}
                     className="flex flex-col items-center gap-2 active:scale-95 transition-transform"
                     style={{ outline: "none" }}>
                     <div style={{
                       width: PREVIEW_W, height: PREVIEW_H,
                       overflow: "hidden", borderRadius: 10,
-                      border: sel ? `3px solid ${t.color}` : "2px solid #e5e7eb",
-                      boxShadow: sel ? `0 0 0 2px ${t.color}40, 0 4px 14px ${t.color}30` : "0 2px 6px rgba(0,0,0,0.08)",
-                      position: "relative", background: t.previewBg, transition: "all 0.2s",
+                      border: sel ? `3px solid ${tpl.color}` : "2px solid #e5e7eb",
+                      boxShadow: sel ? `0 0 0 2px ${tpl.color}40, 0 4px 14px ${tpl.color}30` : "0 2px 6px rgba(0,0,0,0.08)",
+                      position: "relative", background: tpl.previewBg, transition: "all 0.2s",
                     }}>
                       <div style={{ width: FLYER_W, transform: `scale(${SCALE})`,
                         transformOrigin: "top left", pointerEvents: "none" }}>
-                        {t.id === 0 && <T0 {...MOCK} />}
-                        {t.id === 1 && <T1 {...MOCK} />}
-                        {t.id === 2 && <T2 {...MOCK} />}
+                        {tpl.id === 0 && <T0 {...MOCK} />}
+                        {tpl.id === 1 && <T1 {...MOCK} />}
+                        {tpl.id === 2 && <T2 {...MOCK} />}
                       </div>
                       {sel && (
                         <div style={{ position: "absolute", top: 4, right: 4,
-                          background: t.color, borderRadius: "50%", width: 18, height: 18,
+                          background: tpl.color, borderRadius: "50%", width: 18, height: 18,
                           display: "flex", alignItems: "center", justifyContent: "center",
                           fontSize: 10, color: "white", fontWeight: 700 }}>✓</div>
                       )}
                     </div>
                     <div className="text-center">
-                      <div className="text-sm font-bold" style={{ color: sel ? t.color : "#374151" }}>
-                        {t.icon} {t.name}
+                      <div className="text-sm font-bold" style={{ color: sel ? tpl.color : "#374151" }}>
+                        {tpl.icon} {tpl.name}
                       </div>
-                      <div className="text-xs text-gray-400 mt-0.5">{t.desc}</div>
+                      <div className="text-xs text-gray-400 mt-0.5">{tpl.desc}</div>
                     </div>
                   </button>
                 );
@@ -673,8 +679,8 @@ img{display:block;width:100%;height:auto}
           {/* ② 사진 */}
           <div className="bg-rose-50 rounded-2xl p-4 border border-rose-100">
             <div className="flex items-center justify-between mb-3">
-              <p className="font-bold text-rose-800 text-lg">② 상품 사진
-                <span className="text-sm font-normal text-rose-400 ml-1">(최대 4장)</span>
+              <p className="font-bold text-rose-800 text-lg">{t("② 상품 사진", "② Product Photos")}
+                <span className="text-sm font-normal text-rose-400 ml-1">{t("(최대 4장)", "(up to 4)")}</span>
               </p>
               <span className="text-sm text-rose-400">{photos.length}/4</span>
             </div>
@@ -699,23 +705,23 @@ img{display:block;width:100%;height:auto}
                   style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0, cursor: "pointer" }}
                 />
                 <div className="text-4xl mb-1">📷</div>
-                <p className="text-rose-500 font-medium">사진 추가 ({photos.length}/4)</p>
-                <p className="text-rose-300 text-xs mt-1">여러 장 한번에 선택 가능</p>
+                <p className="text-rose-500 font-medium">{t(`사진 추가 (${photos.length}/4)`, `Add Photos (${photos.length}/4)`)}</p>
+                <p className="text-rose-300 text-xs mt-1">{t("여러 장 한번에 선택 가능", "Select multiple at once")}</p>
               </div>
             )}
           </div>
 
           {/* ③ 홍보 문구 */}
           <div className="bg-amber-50 rounded-2xl p-4 border border-amber-100">
-            <p className="font-bold text-amber-800 text-lg mb-3">③ 홍보 문구</p>
+            <p className="font-bold text-amber-800 text-lg mb-3">{t("③ 홍보 문구", "③ Promotion Text")}</p>
             <div className="flex flex-col gap-3">
-              <input type="text" placeholder="큰 제목 (예: 이번 주 특가!)" value={headline}
+              <input type="text" placeholder={t("큰 제목 (예: 이번 주 특가!)", "Headline (e.g. This Week's Special!)")} value={headline}
                 onChange={e => { setHeadline(e.target.value); }}
                 className="w-full border-2 border-amber-200 rounded-xl px-4 py-3 text-lg focus:border-amber-400 focus:outline-none bg-white" />
-              <textarea placeholder="소개 문구" value={message} rows={3}
+              <textarea placeholder={t("소개 문구", "Description")} value={message} rows={3}
                 onChange={e => { setMessage(e.target.value); }}
                 className="w-full border-2 border-amber-200 rounded-xl px-4 py-3 text-base focus:border-amber-400 focus:outline-none bg-white resize-none" />
-              <input type="text" placeholder="가격·특가 (예: 35,000원 / 2개 10% 할인)" value={price}
+              <input type="text" placeholder={t("가격·특가 (예: 35,000원 / 2개 10% 할인)", "Price / Deal (e.g. $30 / 10% off 2)")} value={price}
                 onChange={e => { setPrice(e.target.value); }}
                 className="w-full border-2 border-amber-200 rounded-xl px-4 py-3 text-lg focus:border-amber-400 focus:outline-none bg-white" />
             </div>
@@ -723,20 +729,20 @@ img{display:block;width:100%;height:auto}
 
           {/* ④ 연락처 */}
           <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100">
-            <p className="font-bold text-gray-700 text-lg mb-1">④ 연락처 확인</p>
-            <p className="text-gray-400 text-xs mb-3">설정에서 저장한 정보가 자동으로 들어가요</p>
+            <p className="font-bold text-gray-700 text-lg mb-1">{t("④ 연락처 확인", "④ Contact Info")}</p>
+            <p className="text-gray-400 text-xs mb-3">{t("설정에서 저장한 정보가 자동으로 들어가요", "Auto-filled from your Settings")}</p>
             <div className="flex flex-col gap-2">
-              {[["🏪", shopInfo.name || "상호명 없음"], ["📞", shopInfo.phone || "전화번호 없음"], ["📍", shopInfo.address || "주소 없음"]].map(([icon, val], i) => (
+              {[["🏪", shopInfo.name || t("상호명 없음", "No shop name")], ["📞", shopInfo.phone || t("전화번호 없음", "No phone")], ["📍", shopInfo.address || t("주소 없음", "No address")]].map(([icon, val], i) => (
                 <div key={i} className="flex items-center gap-2 bg-white rounded-xl px-3 py-2 border border-gray-200">
                   <span>{icon}</span><span className="text-gray-700 text-sm">{val}</span>
                 </div>
               ))}
-              <input type="text" placeholder="카카오톡 ID (선택)" value={kakao}
+              <input type="text" placeholder={t("카카오톡 ID (선택)", "KakaoTalk ID (optional)")} value={kakao}
                 onChange={e => { setKakao(e.target.value); }}
                 className="w-full border-2 border-gray-200 rounded-xl px-4 py-2 text-base focus:border-yellow-400 focus:outline-none bg-white" />
             </div>
             <button onClick={() => router.push("/settings")} className="mt-2 text-rose-400 text-sm underline">
-              정보 수정하기 →
+              {t("정보 수정하기 →", "Edit Info →")}
             </button>
           </div>
 
@@ -744,14 +750,14 @@ img{display:block;width:100%;height:auto}
           <button onClick={handleMake}
             className="w-full md:hidden text-white font-bold text-xl py-5 rounded-2xl shadow-lg active:scale-95 transition-all"
             style={{ background: TEMPLATES[tplIdx].color }}>
-            ✨ {TEMPLATES[tplIdx].icon} {TEMPLATES[tplIdx].name} 전단지 만들기!
+            ✨ {TEMPLATES[tplIdx].icon} {TEMPLATES[tplIdx].name} {t("전단지 만들기!", "Make Flyer!")}
           </button>
 
           {/* 모바일 미리보기 */}
           {showPreview && (
             <div className="mt-2 md:hidden">
               <div className="flex items-center justify-between mb-4">
-                <p className="font-bold text-gray-700 text-lg">🎉 완성된 전단지</p>
+                <p className="font-bold text-gray-700 text-lg">🎉 {t("완성된 전단지", "Your Flyer is Ready")}</p>
                 <span className="text-sm px-3 py-1 rounded-full text-white font-medium"
                   style={{ background: TEMPLATES[tplIdx].color }}>
                   {TEMPLATES[tplIdx].icon} {TEMPLATES[tplIdx].name}
@@ -764,16 +770,16 @@ img{display:block;width:100%;height:auto}
                 <button onClick={handlePrint} disabled={downloading}
                   className="w-full text-white font-bold text-xl py-5 rounded-2xl shadow-lg active:scale-95 transition-all disabled:opacity-60"
                   style={{ background: TEMPLATES[tplIdx].color }}>
-                  {downloading ? "⏳ 준비 중..." : "🖨️ 바로 인쇄하기"}
+                  {downloading ? t("⏳ 준비 중...", "⏳ Preparing...") : t("🖨️ 바로 인쇄하기", "🖨️ Print Now")}
                 </button>
                 <button onClick={handleDownload} disabled={downloading}
                   className="w-full font-bold text-lg py-4 rounded-2xl shadow-lg active:scale-95 transition-all disabled:opacity-60 bg-gray-700 text-white">
-                  {downloading ? "⏳ 저장 중..." : "💾 이미지로 저장 (편의점 인쇄용)"}
+                  {downloading ? t("⏳ 저장 중...", "⏳ Saving...") : t("💾 이미지로 저장 (편의점 인쇄용)", "💾 Save as Image (for printing)")}
                 </button>
                 <PaperInfoCard type="flyer" />
                 <button onClick={() => { setShowPreview(false); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                   className="w-full bg-gray-100 hover:bg-gray-200 text-gray-600 font-medium py-3 rounded-2xl transition-all">
-                  ✏️ 다시 편집하기
+                  ✏️ {t("다시 편집하기", "Edit Again")}
                 </button>
               </div>
             </div>
@@ -783,8 +789,8 @@ img{display:block;width:100%;height:auto}
         {/* ── 오른쪽: 데스크탑 실시간 미리보기 ── */}
         <aside className="hidden md:flex flex-col gap-4 sticky top-0 h-screen overflow-y-auto bg-gray-50 border-l border-gray-200 p-6">
           <div className="text-center">
-            <p className="font-bold text-gray-700 text-lg">실시간 미리보기</p>
-            <p className="text-xs text-gray-400 mt-1">입력하면 바로 적용돼요</p>
+            <p className="font-bold text-gray-700 text-lg">{t("실시간 미리보기", "Live Preview")}</p>
+            <p className="text-xs text-gray-400 mt-1">{t("입력하면 바로 적용돼요", "Updates as you type")}</p>
           </div>
           <div className="flex items-center gap-2 justify-center">
             <span className="text-sm font-bold px-3 py-1 rounded-full text-white"
@@ -801,15 +807,15 @@ img{display:block;width:100%;height:auto}
           <button onClick={handlePrint} disabled={!photos.length || downloading}
             className="w-full text-white font-bold text-lg py-4 rounded-2xl shadow-lg active:scale-95 transition-all disabled:opacity-40"
             style={{ background: TEMPLATES[tplIdx].color }}>
-            {downloading ? "⏳ 준비 중..." : "🖨️ 바로 인쇄하기"}
+            {downloading ? t("⏳ 준비 중...", "⏳ Preparing...") : t("🖨️ 바로 인쇄하기", "🖨️ Print Now")}
           </button>
           <button onClick={handleDownload} disabled={!photos.length || downloading}
             className="w-full font-bold text-base py-3 rounded-2xl shadow-lg active:scale-95 transition-all disabled:opacity-40 bg-gray-700 text-white">
-            {downloading ? "⏳ 저장 중..." : "💾 이미지로 저장 (편의점 인쇄용)"}
+            {downloading ? t("⏳ 저장 중...", "⏳ Saving...") : t("💾 이미지로 저장 (편의점 인쇄용)", "💾 Save as Image (for printing)")}
           </button>
           {!photos.length && (
             <p className="text-center text-gray-400 text-xs -mt-2">
-              ② 사진을 먼저 추가해주세요
+              {t("② 사진을 먼저 추가해주세요", "② Add photos first")}
             </p>
           )}
           <PaperInfoCard type="flyer" />
