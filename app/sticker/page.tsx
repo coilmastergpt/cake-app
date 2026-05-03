@@ -4,54 +4,55 @@ import { useRouter } from "next/navigation";
 import {
   PlumBlossom, Peony, MinhwaCorner, Chrysanthemum, DancheongBand,
 } from "../components/KoreanSVG";
+import { useLanguage } from "../lib/useLanguage";
 
 const FS = "var(--font-noto-serif-kr),'Apple SD Gothic Neo',serif";
 
 const EVENT_TYPES = [
   {
-    key: "baekil", label: "백일", emoji: "🍼", hanja: "百日",
+    key: "baekil", label: "백일", labelEn: "100 Days", emoji: "🍼", hanja: "百日",
     bg: "linear-gradient(150deg,#1C3555 0%,#0E1E38 55%,#1A1040 100%)",
     accent: "#7BC8EA", subColor: "#A8CCEE", glow: "rgba(123,200,234,0.4)",
     deco: "plum",
   },
   {
-    key: "dol", label: "돌", emoji: "👶", hanja: "첫돌",
+    key: "dol", label: "돌", labelEn: "1st B-Day", emoji: "👶", hanja: "첫돌",
     bg: "linear-gradient(150deg,#5C1A00 0%,#3A0A00 55%,#4A1408 100%)",
     accent: "#FFB84C", subColor: "#FFD89B", glow: "rgba(255,184,76,0.4)",
     deco: "peony",
   },
   {
-    key: "birthday", label: "생일", emoji: "🎂", hanja: "生日",
+    key: "birthday", label: "생일", labelEn: "Birthday", emoji: "🎂", hanja: "生日",
     bg: "linear-gradient(150deg,#380A4A 0%,#1E0830 55%,#2A0840 100%)",
     accent: "#FF85C2", subColor: "#FFB3D9", glow: "rgba(255,133,194,0.4)",
     deco: "plum",
   },
   {
-    key: "hwangap", label: "환갑", emoji: "🎊", hanja: "還甲",
+    key: "hwangap", label: "환갑", labelEn: "60th B-Day", emoji: "🎊", hanja: "還甲",
     bg: "linear-gradient(150deg,#3D1010 0%,#1A0808 55%,#2A0D0D 100%)",
     accent: "#C9943A", subColor: "#D4AC6A", glow: "rgba(201,148,58,0.5)",
     deco: "peony-corner",
   },
   {
-    key: "chilsun", label: "칠순", emoji: "🌟", hanja: "七旬",
+    key: "chilsun", label: "칠순", labelEn: "70th B-Day", emoji: "🌟", hanja: "七旬",
     bg: "linear-gradient(150deg,#2A0E3D 0%,#150828 55%,#200D38 100%)",
     accent: "#C9943A", subColor: "#D4AC6A", glow: "rgba(201,148,58,0.5)",
     deco: "peony-corner",
   },
   {
-    key: "palmship", label: "팔순", emoji: "👑", hanja: "八旬",
+    key: "palmship", label: "팔순", labelEn: "80th B-Day", emoji: "👑", hanja: "八旬",
     bg: "linear-gradient(150deg,#0D1828 0%,#081020 55%,#142030 100%)",
     accent: "#C9943A", subColor: "#D4AC6A", glow: "rgba(201,148,58,0.5)",
     deco: "peony-corner",
   },
   {
-    key: "wedding", label: "결혼", emoji: "💍", hanja: "結婚",
+    key: "wedding", label: "결혼", labelEn: "Wedding", emoji: "💍", hanja: "結婚",
     bg: "linear-gradient(150deg,#2A0D1A 0%,#180A12 55%,#220D18 100%)",
     accent: "#E8A4B8", subColor: "#F0C8D8", glow: "rgba(232,164,184,0.4)",
     deco: "chrysanthemum",
   },
   {
-    key: "anniversary", label: "기념일", emoji: "💝", hanja: "記念",
+    key: "anniversary", label: "기념일", labelEn: "Anniversary", emoji: "💝", hanja: "記念",
     bg: "linear-gradient(150deg,#3D1010 0%,#1A0808 55%,#2A0D0D 100%)",
     accent: "#FFD700", subColor: "#FFE566", glow: "rgba(255,215,0,0.4)",
     deco: "chrysanthemum-corner",
@@ -386,44 +387,77 @@ function MiniLabelVisual({ ev, personName, eventDate, message, shopInfo }: MiniL
 
 function StickerPaperCard({ format }: { format: StickerFormat }) {
   const [open, setOpen] = useState(false);
+  const { lang, t } = useLanguage();
   return (
     <div className="rounded-2xl overflow-hidden border-2 border-blue-200 bg-blue-50">
       <button onClick={() => setOpen(v => !v)}
         className="w-full px-4 py-3 flex items-center justify-between text-left">
-        <span className="font-bold text-blue-800 text-sm">🛒 어떤 스티커 용지를 사야 하나요?</span>
-        <span className="text-blue-400 text-xs font-bold">{open ? "▲ 닫기" : "▼ 보기"}</span>
+        <span className="font-bold text-blue-800 text-sm">🛒 {t("어떤 스티커 용지를 사야 하나요?", "What sticker paper do I need?")}</span>
+        <span className="text-blue-400 text-xs font-bold">{open ? t("▲ 닫기", "▲ Close") : t("▼ 보기", "▼ Show")}</span>
       </button>
       {open && (
         <div className="px-4 pb-4 text-sm text-blue-900 leading-relaxed space-y-3 border-t border-blue-200 pt-3">
           {format === "big" ? (
-            <>
-              <div>
-                <p className="font-bold mb-1">🔵 감사 스티커 (60×60mm 원형)</p>
-                <p>• <strong>폼텍 원형 라벨 60mm</strong> — A4 1장에 12개, 인터넷 구매</p>
-                <p>• <strong>이지글로 원형 50mm</strong> — 다이소·문구점 판매</p>
-                <p className="text-blue-700">→ 네이버쇼핑: "원형 라벨 60mm 스티커 용지" 검색</p>
-                <p>• 또는 일반 A4 스티커 용지 출력 후 가위로 동그랗게 자르기</p>
-              </div>
-              <div>
-                <p className="font-bold mb-1">🖨️ 추천 프린터</p>
-                <p>• <strong>컬러 잉크젯</strong>: Canon PIXMA / Epson EcoTank</p>
-                <p>• 편의점 복합기 컬러 인쇄도 가능 (1장 400~500원)</p>
-              </div>
-            </>
+            lang === "ko" ? (
+              <>
+                <div>
+                  <p className="font-bold mb-1">🔵 감사 스티커 (60×60mm 원형)</p>
+                  <p>• <strong>폼텍 원형 라벨 60mm</strong> — A4 1장에 12개, 인터넷 구매</p>
+                  <p>• <strong>이지글로 원형 50mm</strong> — 다이소·문구점 판매</p>
+                  <p className="text-blue-700">→ 네이버쇼핑: "원형 라벨 60mm 스티커 용지" 검색</p>
+                  <p>• 또는 일반 A4 스티커 용지 출력 후 가위로 동그랗게 자르기</p>
+                </div>
+                <div>
+                  <p className="font-bold mb-1">🖨️ 추천 프린터</p>
+                  <p>• <strong>컬러 잉크젯</strong>: Canon PIXMA / Epson EcoTank</p>
+                  <p>• 편의점 복합기 컬러 인쇄도 가능 (1장 400~500원)</p>
+                </div>
+              </>
+            ) : (
+              <>
+                <div>
+                  <p className="font-bold mb-1">🔵 Gift Sticker (60×60mm Round)</p>
+                  <p>• <strong>Round sticker label paper 60mm</strong> — 12 per A4 sheet</p>
+                  <p className="text-blue-700">→ Search: "round label sticker paper 60mm" on Amazon</p>
+                  <p>• Or print on regular A4 sticker paper and cut into circles</p>
+                </div>
+                <div>
+                  <p className="font-bold mb-1">🖨️ Recommended Printer</p>
+                  <p>• <strong>Color Inkjet</strong>: Canon PIXMA / Epson EcoTank</p>
+                  <p>• A local print shop or office supply store copy machine works too</p>
+                </div>
+              </>
+            )
           ) : (
-            <>
-              <div>
-                <p className="font-bold mb-1">🏷️ 미니 라벨 (90×50mm 직사각)</p>
-                <p>• <strong>폼텍 LS-3140</strong> — 99.1×42.3mm, A4 1장 14칸</p>
-                <p>• <strong>폼텍 LS-3130</strong> — 105×42.3mm, A4 1장 12칸</p>
-                <p className="text-blue-700">→ 네이버쇼핑: "폼텍 LS-3140" 검색 (약 5,000~8,000원/100장)</p>
-              </div>
-              <div>
-                <p className="font-bold mb-1">🖨️ 추천 프린터</p>
-                <p>• <strong>컬러 잉크젯</strong>: Canon PIXMA / Epson EcoTank — 컬러 출력</p>
-                <p>• <strong>라벨 전용</strong>: Brother QL-820NWB — 잉크 불필요, 흑백 전용</p>
-              </div>
-            </>
+            lang === "ko" ? (
+              <>
+                <div>
+                  <p className="font-bold mb-1">🏷️ 미니 라벨 (90×50mm 직사각)</p>
+                  <p>• <strong>폼텍 LS-3140</strong> — 99.1×42.3mm, A4 1장 14칸</p>
+                  <p>• <strong>폼텍 LS-3130</strong> — 105×42.3mm, A4 1장 12칸</p>
+                  <p className="text-blue-700">→ 네이버쇼핑: "폼텍 LS-3140" 검색 (약 5,000~8,000원/100장)</p>
+                </div>
+                <div>
+                  <p className="font-bold mb-1">🖨️ 추천 프린터</p>
+                  <p>• <strong>컬러 잉크젯</strong>: Canon PIXMA / Epson EcoTank — 컬러 출력</p>
+                  <p>• <strong>라벨 전용</strong>: Brother QL-820NWB — 잉크 불필요, 흑백 전용</p>
+                </div>
+              </>
+            ) : (
+              <>
+                <div>
+                  <p className="font-bold mb-1">🏷️ Mini Label (90×50mm Rectangle)</p>
+                  <p>• <strong>Avery 5163</strong> — 99.1×42.3mm, 14 per A4 sheet</p>
+                  <p>• Any rectangular label around 90×50mm works</p>
+                  <p className="text-blue-700">→ Search: "Avery label 99x42mm" on Amazon</p>
+                </div>
+                <div>
+                  <p className="font-bold mb-1">🖨️ Recommended Printer</p>
+                  <p>• <strong>Color Inkjet</strong>: Canon PIXMA / Epson EcoTank — color output</p>
+                  <p>• <strong>Label Printer</strong>: Brother QL-820NWB — no ink needed (B&W only)</p>
+                </div>
+              </>
+            )
           )}
         </div>
       )}
@@ -433,6 +467,7 @@ function StickerPaperCard({ format }: { format: StickerFormat }) {
 
 export default function StickerPage() {
   const router = useRouter();
+  const { lang, toggleLang, t } = useLanguage();
   const stickerMobileRef  = useRef<HTMLDivElement>(null);
   const stickerDesktopRef = useRef<HTMLDivElement>(null);
   const miniMobileRef     = useRef<HTMLDivElement>(null);
@@ -464,9 +499,9 @@ export default function StickerPage() {
   };
 
   const handleMake = () => {
-    if (stickerFormat === "big" && !photo) { alert("사진을 먼저 선택해주세요!"); return; }
-    if (!eventType)  { alert("행사 종류를 선택해주세요!"); return; }
-    if (!personName) { alert("이름을 입력해주세요!"); return; }
+    if (stickerFormat === "big" && !photo) { alert(t("사진을 먼저 선택해주세요!", "Please select a photo first!")); return; }
+    if (!eventType)  { alert(t("행사 종류를 선택해주세요!", "Please select an event type!")); return; }
+    if (!personName) { alert(t("이름을 입력해주세요!", "Please enter a name!")); return; }
     setShowPreview(true);
     const mobileRef = stickerFormat === "big" ? stickerMobileRef : miniMobileRef;
     setTimeout(() => mobileRef.current?.scrollIntoView({ behavior: "smooth" }), 100);
@@ -487,7 +522,7 @@ export default function StickerPage() {
       const html2canvas = (await import("html2canvas")).default;
       const canvas = await html2canvas(el, { scale: 3, useCORS: true, allowTaint: true });
       const link = document.createElement("a");
-      const label = stickerFormat === "big" ? "스티커" : "미니라벨";
+      const label = stickerFormat === "big" ? t("스티커", "sticker") : t("미니라벨", "mini-label");
       link.download = `${label}_${personName}.png`;
       link.href = canvas.toDataURL("image/png");
       link.click();
@@ -532,7 +567,7 @@ export default function StickerPage() {
     ctx.textAlign = "center";
     const count = COLS * ROWS;
     const size = isMini ? "90×50mm" : "60×60mm";
-    ctx.fillText(`${eventType?.label} ${isMini ? "미니라벨" : "스티커"} · ${personName} · ${size} × ${count}장 · A4 인쇄용`, A4W / 2, A4H - 40);
+    ctx.fillText(`${lang === "ko" ? eventType?.label : eventType?.labelEn} ${isMini ? t("미니라벨", "Mini Label") : t("스티커", "Sticker")} · ${personName} · ${size} × ${count}${t("장", "")} · A4`, A4W / 2, A4H - 40);
     return sheet;
   };
 
@@ -543,7 +578,7 @@ export default function StickerPage() {
       if (!sheet) return;
       const isMini = stickerFormat === "mini";
       const link = document.createElement("a");
-      link.download = `${isMini ? "미니라벨시트" : "스티커시트"}_${personName}.png`;
+      link.download = `${isMini ? t("미니라벨시트", "mini-label-sheet") : t("스티커시트", "sticker-sheet")}_${personName}.png`;
       link.href = sheet.toDataURL("image/png");
       link.click();
     } catch {
@@ -561,8 +596,8 @@ export default function StickerPage() {
       const imgUrl = sheet.toDataURL("image/png");
       const isMini = stickerFormat === "mini";
       const win = window.open("", "_blank");
-      if (!win) { alert("팝업이 차단됐어요.\n주소창 오른쪽 팝업 차단 아이콘을 눌러 허용해주세요."); return; }
-      win.document.write(`<!DOCTYPE html><html><head><title>${isMini ? "미니라벨" : "스티커"} 인쇄</title>
+      if (!win) { alert(t("팝업이 차단됐어요.\n주소창 오른쪽 팝업 차단 아이콘을 눌러 허용해주세요.", "Pop-up blocked.\nPlease allow pop-ups for this site and try again.")); return; }
+      win.document.write(`<!DOCTYPE html><html><head><title>${isMini ? t("미니라벨", "Mini Label") : t("스티커", "Sticker")} ${t("인쇄", "Print")}</title>
 <style>*{margin:0;padding:0;box-sizing:border-box}body{background:#fff}
 img{display:block;width:100%;height:auto}
 @media print{@page{margin:0;size:A4 portrait}img{width:210mm;height:297mm;object-fit:contain}}</style></head>
@@ -583,12 +618,12 @@ img{display:block;width:100%;height:auto}
     : !!ev && !!personName;
 
   const sheetLabel = stickerFormat === "mini"
-    ? "🖨️ A4 시트 저장 (10장)"
-    : "🖨️ A4 시트 저장 (9장)";
+    ? t("🖨️ A4 시트 저장 (10장)", "🖨️ Save A4 Sheet (10)")
+    : t("🖨️ A4 시트 저장 (9장)", "🖨️ Save A4 Sheet (9)");
 
   const downloadLabel = stickerFormat === "mini"
-    ? "💾 미니라벨 1장 저장"
-    : "💾 스티커 1장 저장";
+    ? t("💾 미니라벨 1장 저장", "💾 Save Mini Label")
+    : t("💾 스티커 1장 저장", "💾 Save Sticker");
 
   const renderVisual = (ref: React.RefObject<HTMLDivElement | null>) => {
     if (!ev) return null;
@@ -619,9 +654,13 @@ img{display:block;width:100%;height:auto}
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
         </button>
-        <h1 className="text-xl font-bold">🎀 스티커 만들기</h1>
-        <span className="ml-auto text-xs bg-white/20 px-2 py-1 rounded-full">
-          {stickerFormat === "big" ? "60×60mm 원형" : "90×50mm 라벨"}
+        <h1 className="text-xl font-bold">🎀 {t("스티커 만들기", "Make Stickers")}</h1>
+        <button onClick={toggleLang}
+          className="ml-auto bg-white/20 hover:bg-white/30 rounded-full px-3 py-1 text-xs font-bold transition-colors">
+          {lang === "ko" ? "🇺🇸 EN" : "🇰🇷 한국어"}
+        </button>
+        <span className="text-xs bg-white/20 px-2 py-1 rounded-full">
+          {stickerFormat === "big" ? "60×60mm" : "90×50mm"}
         </span>
       </header>
 
@@ -639,8 +678,8 @@ img{display:block;width:100%;height:auto}
                 background: stickerFormat === "big" ? "#6B1229" : "transparent",
                 color: stickerFormat === "big" ? "white" : "#6b7280",
               }}>
-              🎀 감사 스티커<br />
-              <span className="font-normal text-xs opacity-75">60×60mm · 원형 · 사진 포함</span>
+              🎀 {t("감사 스티커", "Gift Sticker")}<br />
+              <span className="font-normal text-xs opacity-75">{t("60×60mm · 원형 · 사진 포함", "60×60mm · Round · With Photo")}</span>
             </button>
             <button
               onClick={() => { setStickerFormat("mini"); setShowPreview(false); }}
@@ -649,15 +688,15 @@ img{display:block;width:100%;height:auto}
                 background: stickerFormat === "mini" ? "#6B1229" : "transparent",
                 color: stickerFormat === "mini" ? "white" : "#6b7280",
               }}>
-              🏷️ 미니 라벨<br />
-              <span className="font-normal text-xs opacity-75">90×50mm · 선물봉투용</span>
+              🏷️ {t("미니 라벨", "Mini Label")}<br />
+              <span className="font-normal text-xs opacity-75">{t("90×50mm · 선물봉투용", "90×50mm · Gift Bag Tag")}</span>
             </button>
           </div>
 
           {/* ① 사진 — 감사 스티커 전용 */}
           {stickerFormat === "big" && (
             <div className="bg-gray-50 rounded-2xl p-4">
-              <p className="font-bold text-gray-700 mb-3 text-lg">① 인물 사진 선택</p>
+              <p className="font-bold text-gray-700 mb-3 text-lg">① {t("인물 사진 선택", "Select Photo")}</p>
               <div className={`w-full rounded-2xl border-4 border-dashed py-6 text-center transition-all relative ${
                 photo ? "border-red-300 bg-red-50" : "border-gray-300 bg-white"
               }`}>
@@ -669,13 +708,13 @@ img{display:block;width:100%;height:auto}
                   <>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={photo} alt="" className="w-24 h-24 object-cover rounded-full mx-auto mb-2 border-4 border-red-300 shadow-lg" />
-                    <p className="text-red-500 font-medium">✅ 사진 선택됨 (누르면 변경)</p>
+                    <p className="text-red-500 font-medium">✅ {t("사진 선택됨 (누르면 변경)", "Photo selected (tap to change)")}</p>
                   </>
                 ) : (
                   <>
                     <div className="text-4xl mb-2">🤳</div>
-                    <p className="text-gray-500 font-medium">사진 선택 (카메라/앨범)</p>
-                    <p className="text-gray-400 text-sm mt-1">얼굴이 잘 보이는 사진 추천</p>
+                    <p className="text-gray-500 font-medium">{t("사진 선택 (카메라/앨범)", "Select Photo (Camera/Gallery)")}</p>
+                    <p className="text-gray-400 text-sm mt-1">{t("얼굴이 잘 보이는 사진 추천", "A clear face photo works best")}</p>
                   </>
                 )}
               </div>
@@ -685,7 +724,7 @@ img{display:block;width:100%;height:auto}
           {/* ② 행사 */}
           <div className="bg-gray-50 rounded-2xl p-4">
             <p className="font-bold text-gray-700 mb-3 text-lg">
-              {stickerFormat === "big" ? "②" : "①"} 행사 종류 선택
+              {stickerFormat === "big" ? "②" : "①"} {t("행사 종류 선택", "Select Event Type")}
             </p>
             <div className="grid grid-cols-4 gap-2">
               {EVENT_TYPES.map((ev) => (
@@ -698,7 +737,7 @@ img{display:block;width:100%;height:auto}
                     color: eventType?.key === ev.key ? "white" : "#374151",
                   }}>
                   <div className="text-2xl">{ev.emoji}</div>
-                  <div className="text-xs font-bold mt-1">{ev.label}</div>
+                  <div className="text-xs font-bold mt-1">{lang === "ko" ? ev.label : ev.labelEn}</div>
                 </button>
               ))}
             </div>
@@ -707,16 +746,16 @@ img{display:block;width:100%;height:auto}
           {/* ③ 텍스트 */}
           <div className="bg-gray-50 rounded-2xl p-4">
             <p className="font-bold text-gray-700 mb-3 text-lg">
-              {stickerFormat === "big" ? "③" : "②"} 이름 · 날짜 · 문구
+              {stickerFormat === "big" ? "③" : "②"} {t("이름 · 날짜 · 문구", "Name · Date · Message")}
             </p>
             <div className="flex flex-col gap-3">
-              <input type="text" placeholder="이름 (예: 홍길동)" value={personName}
+              <input type="text" placeholder={t("이름 (예: 홍길동)", "Name (e.g. John)")} value={personName}
                 onChange={(e) => { setPersonName(e.target.value); }}
                 className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-lg focus:border-red-400 focus:outline-none bg-white" />
-              <input type="text" placeholder="날짜 (예: 2025년 6월 5일)" value={eventDate}
+              <input type="text" placeholder={t("날짜 (예: 2025년 6월 5일)", "Date (e.g. June 5, 2025)")} value={eventDate}
                 onChange={(e) => { setEventDate(e.target.value); }}
                 className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-lg focus:border-red-400 focus:outline-none bg-white" />
-              <input type="text" placeholder="짧은 문구 (예: 건강하게 자라렴 ♡)" value={message}
+              <input type="text" placeholder={t("짧은 문구 (예: 건강하게 자라렴 ♡)", "Short message (e.g. Grow up healthy ♡)")} value={message}
                 onChange={(e) => { setMessage(e.target.value); }}
                 className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-lg focus:border-red-400 focus:outline-none bg-white" />
             </div>
@@ -730,7 +769,7 @@ img{display:block;width:100%;height:auto}
                 <div className="text-sm font-bold text-amber-800 truncate">{shopInfo.name}</div>
                 <div className="text-xs text-amber-700">{shopInfo.phone}</div>
               </div>
-              <button onClick={() => router.push("/settings")} className="text-xs text-amber-600 underline shrink-0">수정</button>
+              <button onClick={() => router.push("/settings")} className="text-xs text-amber-600 underline shrink-0">{t("수정", "Edit")}</button>
             </div>
           )}
 
@@ -738,13 +777,13 @@ img{display:block;width:100%;height:auto}
           <button onClick={handleMake}
             className="w-full md:hidden text-white font-bold text-xl py-5 rounded-2xl shadow-lg active:scale-95 transition-all"
             style={{ background: "linear-gradient(135deg,#6B1229,#C9184A)" }}>
-            {stickerFormat === "big" ? "🎀 스티커 만들기!" : "🏷️ 미니 라벨 만들기!"}
+            {stickerFormat === "big" ? t("🎀 스티커 만들기!", "🎀 Make Sticker!") : t("🏷️ 미니 라벨 만들기!", "🏷️ Make Mini Label!")}
           </button>
 
           {/* 모바일 미리보기 */}
           {showPreview && ev && (
             <div className="mt-2 md:hidden">
-              <p className="font-bold text-gray-700 mb-4 text-center text-lg">✨ 완성된 {stickerFormat === "big" ? "스티커" : "미니 라벨"}</p>
+              <p className="font-bold text-gray-700 mb-4 text-center text-lg">✨ {stickerFormat === "big" ? t("완성된 스티커", "Your Sticker") : t("완성된 미니 라벨", "Your Mini Label")}</p>
               <div className="flex justify-center overflow-x-auto">
                 {stickerFormat === "big" ? (
                   <div ref={stickerMobileRef} style={{ width: 240, height: 240, flexShrink: 0 }}>
@@ -760,27 +799,27 @@ img{display:block;width:100%;height:auto}
               </div>
               <p className="text-center text-xs text-gray-400 mt-3">
                 {stickerFormat === "big"
-                  ? <>실제 인쇄 크기: <strong>60mm × 60mm</strong> · A4 한 장에 9개 인쇄 가능</>
-                  : <>실제 인쇄 크기: <strong>90mm × 50mm</strong> · A4 한 장에 10개 인쇄 가능</>
+                  ? <>{t("실제 인쇄 크기:", "Print size:")} <strong>60mm × 60mm</strong> · {t("A4 한 장에 9개 인쇄 가능", "9 per A4 sheet")}</>
+                  : <>{t("실제 인쇄 크기:", "Print size:")} <strong>90mm × 50mm</strong> · {t("A4 한 장에 10개 인쇄 가능", "10 per A4 sheet")}</>
                 }
               </p>
               <button onClick={handlePrint} disabled={downloading}
                 className="w-full mt-4 text-white font-bold text-xl py-5 rounded-2xl shadow-lg active:scale-95 transition-all disabled:opacity-60"
                 style={{ background: "linear-gradient(135deg,#6B1229,#C9184A)" }}>
-                {downloading ? "⏳ 준비 중..." : "🖨️ A4 시트 바로 인쇄하기"}
+                {downloading ? t("⏳ 준비 중...", "⏳ Preparing...") : t("🖨️ A4 시트 바로 인쇄하기", "🖨️ Print A4 Sheet Now")}
               </button>
               <button onClick={handlePrintSheet} disabled={downloading}
                 className="w-full mt-2 text-white font-bold text-lg py-4 rounded-2xl shadow-lg active:scale-95 transition-all disabled:opacity-60"
                 style={{ background: "linear-gradient(135deg,#7C2D12,#B45309)" }}>
-                {downloading ? "⏳ 저장 중..." : sheetLabel + " (저장)"}
+                {downloading ? t("⏳ 저장 중...", "⏳ Saving...") : sheetLabel}
               </button>
               <button onClick={handleDownload} disabled={downloading}
                 className="w-full mt-1 font-bold text-base py-3 rounded-2xl shadow-lg active:scale-95 transition-all disabled:opacity-60 bg-gray-700 text-white">
-                {downloading ? "⏳ 저장 중..." : downloadLabel}
+                {downloading ? t("⏳ 저장 중...", "⏳ Saving...") : downloadLabel}
               </button>
               <StickerPaperCard format={stickerFormat} />
               <p className="text-center text-gray-400 text-xs">
-                저장 후 편의점·인쇄소에서 인쇄하거나 카톡으로 공유하세요!
+                {t("저장 후 편의점·인쇄소에서 인쇄하거나 카톡으로 공유하세요!", "Save → print at a copy shop or share via messaging!")}
               </p>
             </div>
           )}
@@ -790,8 +829,8 @@ img{display:block;width:100%;height:auto}
         {/* ── 오른쪽: 데스크탑 실시간 미리보기 ── */}
         <aside className="hidden md:flex flex-col items-center gap-5 sticky top-0 h-screen overflow-y-auto bg-gray-50 border-l border-gray-200 p-8">
           <div className="text-center">
-            <p className="font-bold text-gray-700 text-lg">실시간 미리보기</p>
-            <p className="text-xs text-gray-400 mt-1">입력하면 바로 적용돼요</p>
+            <p className="font-bold text-gray-700 text-lg">{t("실시간 미리보기", "Live Preview")}</p>
+            <p className="text-xs text-gray-400 mt-1">{t("입력하면 바로 적용돼요", "Updates as you type")}</p>
           </div>
 
           {ev ? (
@@ -801,27 +840,27 @@ img{display:block;width:100%;height:auto}
               </div>
               <p className="text-center text-xs text-gray-500">
                 {stickerFormat === "big"
-                  ? <>실제 인쇄 크기: <strong>60mm × 60mm</strong><br />A4 한 장에 9개 인쇄 가능</>
-                  : <>실제 인쇄 크기: <strong>90mm × 50mm</strong><br />A4 한 장에 10개 인쇄 가능</>
+                  ? <>{t("실제 인쇄 크기:", "Print size:")} <strong>60mm × 60mm</strong><br />{t("A4 한 장에 9개 인쇄 가능", "9 per A4 sheet")}</>
+                  : <>{t("실제 인쇄 크기:", "Print size:")} <strong>90mm × 50mm</strong><br />{t("A4 한 장에 10개 인쇄 가능", "10 per A4 sheet")}</>
                 }
               </p>
               <button onClick={handlePrint} disabled={!canDownload || downloading}
                 className="w-full text-white font-bold text-lg py-4 rounded-2xl shadow-lg active:scale-95 transition-all disabled:opacity-40"
                 style={{ background: canDownload ? "linear-gradient(135deg,#6B1229,#C9184A)" : "#e5e7eb", color: canDownload ? "white" : "#9ca3af" }}>
-                {downloading ? "⏳ 준비 중..." : "🖨️ A4 시트 바로 인쇄하기"}
+                {downloading ? t("⏳ 준비 중...", "⏳ Preparing...") : t("🖨️ A4 시트 바로 인쇄하기", "🖨️ Print A4 Sheet Now")}
               </button>
               <button onClick={handlePrintSheet} disabled={!canDownload || downloading}
                 className="w-full font-bold text-base py-3 rounded-2xl shadow-lg active:scale-95 transition-all disabled:opacity-40"
                 style={{ background: canDownload ? "linear-gradient(135deg,#7C2D12,#B45309)" : "#e5e7eb", color: canDownload ? "white" : "#9ca3af" }}>
-                {downloading ? "⏳ 저장 중..." : sheetLabel + " (저장)"}
+                {downloading ? t("⏳ 저장 중...", "⏳ Saving...") : sheetLabel}
               </button>
               <button onClick={handleDownload} disabled={!canDownload || downloading}
                 className="w-full font-bold text-sm py-3 rounded-2xl shadow-lg active:scale-95 transition-all disabled:opacity-40 bg-gray-700 text-white">
-                {downloading ? "⏳ 저장 중..." : downloadLabel}
+                {downloading ? t("⏳ 저장 중...", "⏳ Saving...") : downloadLabel}
               </button>
               {!canDownload && (
                 <p className="text-center text-gray-400 text-xs -mt-2">
-                  {stickerFormat === "big" && !photo ? "① 사진을 먼저 선택해주세요" : !personName ? "이름을 입력해주세요" : ""}
+                  {stickerFormat === "big" && !photo ? t("① 사진을 먼저 선택해주세요", "① Please select a photo first") : !personName ? t("이름을 입력해주세요", "Please enter a name") : ""}
                 </p>
               )}
               <StickerPaperCard format={stickerFormat} />
@@ -830,7 +869,7 @@ img{display:block;width:100%;height:auto}
             <div className="flex flex-col items-center gap-4 py-16 text-center">
               <div className="text-7xl">{stickerFormat === "big" ? "🎀" : "🏷️"}</div>
               <p className="text-gray-400 text-sm leading-relaxed">
-                왼쪽에서<br />행사 종류를 선택하면<br />미리보기가 나타나요
+                {t("왼쪽에서 행사 종류를 선택하면 미리보기가 나타나요", "Select an event type on the left to see the preview")}
               </p>
             </div>
           )}

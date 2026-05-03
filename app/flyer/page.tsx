@@ -451,9 +451,9 @@ function T2({ photos, shopInfo, headline, message, price, kakao }: TplProps) {
 
 // ── 템플릿 목록 ──────────────────────────────────────────────────
 const TEMPLATES = [
-  { id: 0, name: "경복궁",  icon: "🏯", color: "#2A3D7A", previewBg: "#0D1828", desc: "궁궐·노리개·단청" },
-  { id: 1, name: "한복 봄날", icon: "👘", color: "#9B2D60", previewBg: "#FDF5F8", desc: "한복·매화·연꽃" },
-  { id: 2, name: "노리개 잔치", icon: "🎀", color: "#4A1828", previewBg: "#FBF5EA", desc: "노리개·국화·보자기" },
+  { id: 0, name: "경복궁", nameEn: "Palace",    icon: "🏯", color: "#2A3D7A", previewBg: "#0D1828", desc: "궁궐·노리개·단청", descEn: "Palace · Dancheong" },
+  { id: 1, name: "한복 봄날", nameEn: "Spring",  icon: "👘", color: "#9B2D60", previewBg: "#FDF5F8", desc: "한복·매화·연꽃",   descEn: "Hanbok · Blossom"  },
+  { id: 2, name: "노리개 잔치", nameEn: "Festive", icon: "🎀", color: "#4A1828", previewBg: "#FBF5EA", desc: "노리개·국화·보자기", descEn: "Norigae · Flower" },
 ];
 
 const MOCK: TplProps = {
@@ -467,51 +467,92 @@ const MAX_PHOTOS = 4;
 
 function PaperInfoCard({ type }: { type: "flyer" | "sticker" }) {
   const [open, setOpen] = useState(false);
+  const { lang, t } = useLanguage();
   return (
     <div className="rounded-2xl overflow-hidden border-2 border-blue-200 bg-blue-50">
       <button onClick={() => setOpen(v => !v)}
         className="w-full px-4 py-3 flex items-center justify-between text-left">
-        <span className="font-bold text-blue-800 text-sm">🛒 어떤 용지·인화지를 사야 하나요?</span>
-        <span className="text-blue-400 text-xs font-bold">{open ? "▲ 닫기" : "▼ 보기"}</span>
+        <span className="font-bold text-blue-800 text-sm">🛒 {t("어떤 용지·인화지를 사야 하나요?", "What paper do I need to print this?")}</span>
+        <span className="text-blue-400 text-xs font-bold">{open ? t("▲ 닫기", "▲ Close") : t("▼ 보기", "▼ Show")}</span>
       </button>
       {open && (
         <div className="px-4 pb-4 text-sm text-blue-900 leading-relaxed space-y-3 border-t border-blue-200 pt-3">
           {type === "flyer" ? (
-            <>
-              <div>
-                <p className="font-bold mb-1">📄 전단지 인쇄용 용지</p>
-                <p>• <strong>A4 고광택 사진용지</strong> — 가장 선명하게 나옵니다</p>
-                <p className="text-blue-700">  → 쿠팡/네이버: "A4 광택 잉크젯 사진용지" 검색</p>
-                <p>• <strong>한솔 / 캐논 / 엡손</strong> 포토페이퍼 A4 (20~50매)</p>
-                <p>• 일반 복사지에 출력해도 되지만 색상이 흐릿해요</p>
-              </div>
-              <div>
-                <p className="font-bold mb-1">🏪 편의점 인쇄 방법</p>
-                <p>① 이미지 저장 → 카카오톡으로 본인에게 전송</p>
-                <p>② CU·GS25·세븐일레븐 복합기에서 사진 인쇄 선택</p>
-                <p>③ A4 컬러 인쇄 ≈ 400~500원</p>
-              </div>
-            </>
+            lang === "ko" ? (
+              <>
+                <div>
+                  <p className="font-bold mb-1">📄 전단지 인쇄용 용지</p>
+                  <p>• <strong>A4 고광택 사진용지</strong> — 가장 선명하게 나옵니다</p>
+                  <p className="text-blue-700">  → 쿠팡/네이버: "A4 광택 잉크젯 사진용지" 검색</p>
+                  <p>• <strong>한솔 / 캐논 / 엡손</strong> 포토페이퍼 A4 (20~50매)</p>
+                  <p>• 일반 복사지에 출력해도 되지만 색상이 흐릿해요</p>
+                </div>
+                <div>
+                  <p className="font-bold mb-1">🏪 편의점 인쇄 방법</p>
+                  <p>① 이미지 저장 → 카카오톡으로 본인에게 전송</p>
+                  <p>② CU·GS25·세븐일레븐 복합기에서 사진 인쇄 선택</p>
+                  <p>③ A4 컬러 인쇄 ≈ 400~500원</p>
+                </div>
+              </>
+            ) : (
+              <>
+                <div>
+                  <p className="font-bold mb-1">📄 Recommended Paper</p>
+                  <p>• <strong>A4 Glossy Photo Paper</strong> — best print quality</p>
+                  <p className="text-blue-700">  → Search: "A4 glossy inkjet photo paper" on Amazon</p>
+                  <p>• Canon / Epson / HP Photo Paper A4 (20–50 sheets)</p>
+                  <p>• Regular copy paper works too, but colors will look dull</p>
+                </div>
+                <div>
+                  <p className="font-bold mb-1">🏪 Printing at a Copy Shop</p>
+                  <p>① Save the image to your phone</p>
+                  <p>② Go to a local print shop or office supply store</p>
+                  <p>③ Select A4 color print — usually around $0.50–$1.00</p>
+                </div>
+              </>
+            )
           ) : (
-            <>
-              <div>
-                <p className="font-bold mb-1">🔵 감사 스티커 (60×60mm 원형)</p>
-                <p>• <strong>폼텍 원형 라벨 60mm</strong> — 원형 스티커 용지, A4 1장에 12개</p>
-                <p>• <strong>이지글로 원형 50mm</strong> — 다이소·문구점 판매</p>
-                <p className="text-blue-700">  → 네이버: "원형 라벨 60mm 스티커 용지" 검색</p>
-              </div>
-              <div>
-                <p className="font-bold mb-1">🏷️ 미니 라벨 (90×50mm)</p>
-                <p>• <strong>폼텍 LS-3140</strong> — 99.1×42.3mm, A4 1장에 14칸 (가장 가까운 규격)</p>
-                <p>• <strong>폼텍 LS-3130</strong> — 105×42.3mm, A4 1장에 12칸</p>
-                <p className="text-blue-700">  → 네이버: "폼텍 LS-3140" 검색 (약 5,000~8,000원/100장)</p>
-              </div>
-              <div>
-                <p className="font-bold mb-1">🖨️ 추천 프린터</p>
-                <p>• <strong>컬러 잉크젯</strong>: Canon PIXMA / Epson EcoTank — 잉크 절약형</p>
-                <p>• <strong>라벨 전용</strong>: Brother QL-820NWB — 잉크 없이 열전사 (흑백 전용)</p>
-              </div>
-            </>
+            lang === "ko" ? (
+              <>
+                <div>
+                  <p className="font-bold mb-1">🔵 감사 스티커 (60×60mm 원형)</p>
+                  <p>• <strong>폼텍 원형 라벨 60mm</strong> — 원형 스티커 용지, A4 1장에 12개</p>
+                  <p>• <strong>이지글로 원형 50mm</strong> — 다이소·문구점 판매</p>
+                  <p className="text-blue-700">  → 네이버: "원형 라벨 60mm 스티커 용지" 검색</p>
+                </div>
+                <div>
+                  <p className="font-bold mb-1">🏷️ 미니 라벨 (90×50mm)</p>
+                  <p>• <strong>폼텍 LS-3140</strong> — 99.1×42.3mm, A4 1장에 14칸</p>
+                  <p>• <strong>폼텍 LS-3130</strong> — 105×42.3mm, A4 1장에 12칸</p>
+                  <p className="text-blue-700">  → 네이버: "폼텍 LS-3140" 검색 (약 5,000~8,000원/100장)</p>
+                </div>
+                <div>
+                  <p className="font-bold mb-1">🖨️ 추천 프린터</p>
+                  <p>• <strong>컬러 잉크젯</strong>: Canon PIXMA / Epson EcoTank — 잉크 절약형</p>
+                  <p>• <strong>라벨 전용</strong>: Brother QL-820NWB — 잉크 없이 열전사 (흑백 전용)</p>
+                </div>
+              </>
+            ) : (
+              <>
+                <div>
+                  <p className="font-bold mb-1">🔵 Gift Sticker (60×60mm Round)</p>
+                  <p>• <strong>Round label sticker paper 60mm</strong> — 12 per A4 sheet</p>
+                  <p className="text-blue-700">  → Search: "round label sticker paper 60mm" on Amazon</p>
+                  <p>• Or print on regular A4 sticker paper and cut to shape</p>
+                </div>
+                <div>
+                  <p className="font-bold mb-1">🏷️ Mini Label (90×50mm)</p>
+                  <p>• <strong>Avery 5163</strong> — 99.1×42.3mm, 14 per sheet (closest match)</p>
+                  <p>• Any rectangular label paper around 90×50mm works</p>
+                  <p className="text-blue-700">  → Search: "Avery label 99x42mm" on Amazon</p>
+                </div>
+                <div>
+                  <p className="font-bold mb-1">🖨️ Recommended Printer</p>
+                  <p>• <strong>Color Inkjet</strong>: Canon PIXMA / Epson EcoTank — ink-efficient</p>
+                  <p>• <strong>Label Printer</strong>: Brother QL-820NWB — no ink needed (B&W only)</p>
+                </div>
+              </>
+            )
           )}
         </div>
       )}
@@ -553,7 +594,7 @@ export default function FlyerPage() {
   };
 
   const handleMake = () => {
-    if (!photos.length) { alert("사진을 최소 1장 선택해주세요!"); return; }
+    if (!photos.length) { alert(t("사진을 최소 1장 선택해주세요!", "Please add at least 1 photo!")); return; }
     setShowPreview(true);
     localStorage.setItem("lastTpl", String(tplIdx));
     setTimeout(() => flyerMobileRef.current?.scrollIntoView({ behavior: "smooth" }), 150);
@@ -569,7 +610,7 @@ export default function FlyerPage() {
       const h2c = (await import("html2canvas")).default;
       const canvas = await h2c(el, { scale: 3, useCORS: true, allowTaint: true });
       const a = document.createElement("a");
-      a.download = `${shopInfo.name || "전단지"}_${TEMPLATES[tplIdx].name}.png`;
+      a.download = `${shopInfo.name || t("전단지", "flyer")}_${lang === "ko" ? TEMPLATES[tplIdx].name : TEMPLATES[tplIdx].nameEn}.png`;
       a.href = canvas.toDataURL("image/png");
       a.click();
     } catch { alert("저장 중 오류가 났어요. 스크린샷으로 저장해주세요!"); }
@@ -587,8 +628,8 @@ export default function FlyerPage() {
       const canvas = await h2c(el, { scale: 3, useCORS: true, allowTaint: true });
       const imgUrl = canvas.toDataURL("image/png");
       const win = window.open("", "_blank");
-      if (!win) { alert("팝업이 차단됐어요.\n주소창 오른쪽 팝업 차단 아이콘을 눌러 허용해주세요."); return; }
-      win.document.write(`<!DOCTYPE html><html><head><title>전단지 인쇄</title>
+      if (!win) { alert(t("팝업이 차단됐어요.\n주소창 오른쪽 팝업 차단 아이콘을 눌러 허용해주세요.", "Pop-up blocked.\nPlease allow pop-ups for this site and try again.")); return; }
+      win.document.write(`<!DOCTYPE html><html><head><title>${t("전단지 인쇄", "Print Flyer")}</title>
 <style>*{margin:0;padding:0;box-sizing:border-box}body{background:#fff}
 img{display:block;width:100%;height:auto}
 @media print{@page{margin:0;size:A4 portrait}img{width:210mm;height:auto}}</style></head>
@@ -666,9 +707,9 @@ img{display:block;width:100%;height:auto}
                     </div>
                     <div className="text-center">
                       <div className="text-sm font-bold" style={{ color: sel ? tpl.color : "#374151" }}>
-                        {tpl.icon} {tpl.name}
+                        {tpl.icon} {lang === "ko" ? tpl.name : tpl.nameEn}
                       </div>
-                      <div className="text-xs text-gray-400 mt-0.5">{tpl.desc}</div>
+                      <div className="text-xs text-gray-400 mt-0.5">{lang === "ko" ? tpl.desc : tpl.descEn}</div>
                     </div>
                   </button>
                 );
@@ -750,7 +791,7 @@ img{display:block;width:100%;height:auto}
           <button onClick={handleMake}
             className="w-full md:hidden text-white font-bold text-xl py-5 rounded-2xl shadow-lg active:scale-95 transition-all"
             style={{ background: TEMPLATES[tplIdx].color }}>
-            ✨ {TEMPLATES[tplIdx].icon} {TEMPLATES[tplIdx].name} {t("전단지 만들기!", "Make Flyer!")}
+            ✨ {TEMPLATES[tplIdx].icon} {lang === "ko" ? TEMPLATES[tplIdx].name : TEMPLATES[tplIdx].nameEn} {t("전단지 만들기!", "Make Flyer!")}
           </button>
 
           {/* 모바일 미리보기 */}
@@ -760,7 +801,7 @@ img{display:block;width:100%;height:auto}
                 <p className="font-bold text-gray-700 text-lg">🎉 {t("완성된 전단지", "Your Flyer is Ready")}</p>
                 <span className="text-sm px-3 py-1 rounded-full text-white font-medium"
                   style={{ background: TEMPLATES[tplIdx].color }}>
-                  {TEMPLATES[tplIdx].icon} {TEMPLATES[tplIdx].name}
+                  {TEMPLATES[tplIdx].icon} {lang === "ko" ? TEMPLATES[tplIdx].name : TEMPLATES[tplIdx].nameEn}
                 </span>
               </div>
               <div ref={flyerMobileRef} style={{ width: "100%", overflow: "hidden" }}>
@@ -795,7 +836,7 @@ img{display:block;width:100%;height:auto}
           <div className="flex items-center gap-2 justify-center">
             <span className="text-sm font-bold px-3 py-1 rounded-full text-white"
               style={{ background: TEMPLATES[tplIdx].color }}>
-              {TEMPLATES[tplIdx].icon} {TEMPLATES[tplIdx].name}
+              {TEMPLATES[tplIdx].icon} {lang === "ko" ? TEMPLATES[tplIdx].name : TEMPLATES[tplIdx].nameEn}
             </span>
           </div>
 
